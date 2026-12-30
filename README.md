@@ -127,6 +127,28 @@ flowchart LR
 | Purchase Order Service | 8107 | Purchase order workflow |
 | Notification Service | 8108 | Notifications and live stream |
 
+## Application Demonstration
+
+### Application Preview
+
+#### Homepage
+
+<p align="center"><img src="Capstone_Project/Documentation/screenshots/home.png" alt="Homepage" width="100%"/></p>
+
+#### Dashboard
+
+<p align="center"><img src="Capstone_Project/Documentation/screenshots/dashboard.png" alt="Dashboard" width="100%"/></p>
+
+#### Inventory
+
+<p align="center"><img src="Capstone_Project/Documentation/screenshots/inventory.png" alt="Inventory" width="100%"/></p>
+
+#### Reorder Planner
+
+<p align="center"><img src="Capstone_Project/Documentation/screenshots/reorder-planner.png" alt="Reorder Planner" width="100%"/></p>
+
+<p align="center">More screens are in the <a href="Capstone_Project/Documentation/screenshots">screenshots folder</a>.</p>
+
 ## 03. Technology Stack
 
 | Layer | Technologies |

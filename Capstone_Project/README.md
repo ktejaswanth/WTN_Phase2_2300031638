@@ -7,6 +7,40 @@ warehouse operations, built with **React** and **Spring Boot microservices**.
 > turns the alert into a pre-filled purchase order, and receiving the goods updates the stock and
 > closes the alert.
 
+## Screenshots
+
+The pictures show sample data. A new installation starts empty.
+
+### Home page
+
+![Home page with the animated warehouse](Documentation/screenshots/home.png)
+
+![Feature overview on the home page](Documentation/screenshots/home-features.png)
+
+### Sign in
+
+![Sign in page with demo account buttons](Documentation/screenshots/sign-in.png)
+
+### Dashboard
+
+![Dashboard with the guide, stock figures, charts and recent activity](Documentation/screenshots/dashboard.png)
+
+### Inside the application
+
+| Products | Stock by warehouse |
+|:--------:|:------------------:|
+| ![Product catalogue](Documentation/screenshots/products.png) | ![Stock in each warehouse](Documentation/screenshots/inventory.png) |
+| **Warehouses** | **Purchase orders** |
+| ![Warehouses, zones and capacity](Documentation/screenshots/warehouses.png) | ![Purchase orders by status](Documentation/screenshots/purchase-orders.png) |
+| **Low stock alerts** | **Reorder planner** |
+| ![Low stock alerts with suggested quantity](Documentation/screenshots/alerts.png) | ![Days of cover and order-by dates](Documentation/screenshots/reorder-planner.png) |
+| **Reports** | **Scan desk** |
+| ![Valuation and stock movement reports](Documentation/screenshots/reports.png) | ![Receive or dispatch by scanning](Documentation/screenshots/scan-desk.png) |
+
+### Dark theme
+
+![Dashboard in the dark theme](Documentation/screenshots/dashboard-dark.png)
+
 ## Documentation
 
 | Document | Contents |
@@ -90,7 +124,7 @@ message three times and then moves it to a `.DLT` topic.
 
 ## Technology
 
-- **Backend:** Java 17, Spring Boot 4.2, Spring Cloud (Gateway, Eureka, OpenFeign, Resilience4j),
+- **Backend:** Java 17, Spring Boot 3.5, Spring Cloud (Gateway, Eureka, OpenFeign, Resilience4j),
   Spring Security, Spring Data JPA, Spring Kafka, springdoc OpenAPI, JUnit 5, Mockito
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Recharts, Vitest
 - **Data:** MySQL 8, Apache Kafka
@@ -197,9 +231,9 @@ Before deploying beyond your own computer: the demo passwords above are public, 
 than `root` (`DB_USERNAME`, `DB_PASSWORD`); and put the application behind HTTPS.
 
 Known limits: the access and refresh tokens are kept in the browser's local storage; a deactivated
-user keeps access until their access token expires (at most 60 minutes); and the Kafka 3.9 broker in
-`docker-compose.yml` has published advisories that are fixed only in Kafka 4 (see the
-[testing report](Documentation/Testing_Report.md#dependency-scan)).
+user keeps access until their access token expires (at most 60 minutes); and some advisories against
+Spring Framework 6.2 and the Kafka 3.9 libraries are only fixed in the next major versions
+(Spring Boot 4, Kafka 4), which this project has not moved to.
 
 ## Who can do what
 
