@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="Capstone_Project/Documentation/images/banner.svg" alt="StockPilot" width="100%"/>
+
 # StockPilot
 
 ### Smart Inventory and Warehouse Management System
