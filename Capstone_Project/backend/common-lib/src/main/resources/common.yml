@@ -1,0 +1,61 @@
+# Settings shared by every business service. Imported from each application.yml.
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${app.database}?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    hikari:
+      maximum-pool-size: 5
+  jackson:
+    deserialization:
+      # A request that leaves out a whole number (reorderLevel, say) reads it as 0.
+      fail-on-null-for-primitives: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        max.block.ms: 5000
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: com.stockpilot.common.event
+
+server:
+  # Set BIND_ADDRESS=0.0.0.0 only when other machines really must reach the services.
+  address: ${BIND_ADDRESS:127.0.0.1}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:${DISCOVERY_PORT:8761}/eureka}
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    ip-address: ${EUREKA_IP:127.0.0.1}
+    lease-renewal-interval-in-seconds: 10
+
+app:
+  jwt:
+    # No default on purpose: a secret kept in the repository would let anyone forge a sign in.
+    # scripts/start-all.ps1 generates one. Otherwise set JWT_SECRET (32 characters or more).
+    secret: ${JWT_SECRET}
+    access-token-minutes: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
